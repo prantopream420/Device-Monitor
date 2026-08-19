@@ -1,0 +1,6 @@
+{
+  "name": "VoltMatrix: System, Battery & Converter Suite",
+  "description": "Next-gen Android 15/16 glassmorphic toolkit featuring comprehensive unit conversions, offline scientific/programmer calculator, deep developer system diagnostics, real-time battery & charging safety telemetry, screen time tracking, and customizable home screen widgets.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
