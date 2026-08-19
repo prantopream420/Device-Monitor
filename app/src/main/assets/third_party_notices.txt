@@ -1,0 +1,9 @@
+CPU Info
+https://github.com/kamgurgul/cpu-info
+Copyright KG Soft
+Licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+VoltMatrix's Android PowerProfile capacity fallback and common thermal-node probing were
+informed by CPU Info and independently adapted with validation, provenance labels, and local
+capacity-health sampling.

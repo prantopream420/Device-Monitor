@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">VoltMatrix</string>
+    <string name="header_device_format">%1$s • local only</string>
+    <string name="updated_time_format">Updated %1$s</string>
+    <string name="widget_description">Live battery level, temperature, power, and remaining-time estimate</string>
+    <string name="widget_brand">VOLTMATRIX</string>
+    <string name="widget_refresh">↻</string>
+    <string name="widget_refresh_description">Refresh VoltMatrix widget</string>
+    <string name="widget_empty">—</string>
+    <string name="widget_checking">Checking battery</string>
+    <string name="widget_learning">Learning usage trend</string>
+    <string name="widget_empty_temperature">— °C</string>
+    <string name="widget_empty_power">— W</string>
+</resources>

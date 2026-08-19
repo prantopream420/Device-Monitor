@@ -1,8 +1,25 @@
+# Android and Gradle
+.gradle/
+**/build/
+local.properties
+captures/
+.idea/
+*.iml
+
+# Signing material
+*.jks
+*.keystore
+.debug/
+
+# Existing web prototype
 node_modules/
 build/
 dist/
 coverage/
-.DS_Store
 *.log
 .env*
 !.env.example
+
+# Local OS files
+.DS_Store
+Thumbs.db
