@@ -8,15 +8,15 @@ import { TabType, BatteryState } from './types';
 import { loadSavedBatteryState, saveBatteryState, evaluateChargerSafety, recalculateEstimates } from './utils/batteryEngine';
 import { HeaderStatusBar } from './components/HeaderStatusBar';
 import { Navigation } from './components/Navigation';
-import { BatteryDashboard } from './components/BatteryDashboard';
 import { SystemInfoPanel } from './components/SystemInfoPanel';
-import { UnitConverter } from './components/UnitConverter';
-import { OfflineCalculator } from './components/OfflineCalculator';
-import { WidgetStudio } from './components/WidgetStudio';
+import { BatteryDashboard } from './components/BatteryDashboard';
+import { ChargingDashboard } from './components/ChargingDashboard';
+import { MoreHub } from './components/MoreHub';
 import { QuickSettingsDrawer } from './components/QuickSettingsDrawer';
 
 export default function App() {
-  const [currentTab, setCurrentTab] = useState<TabType>('battery');
+  // Device monitoring is the initial first page
+  const [currentTab, setCurrentTab] = useState<TabType>('system');
   const [batteryState, setBatteryState] = useState<BatteryState>(() => loadSavedBatteryState());
   const [isQuickSettingsOpen, setIsQuickSettingsOpen] = useState<boolean>(false);
 
@@ -116,20 +116,29 @@ export default function App() {
 
         {/* Dynamic Tab Body */}
         <main className="flex-1 pt-2">
+          {currentTab === 'system' && <SystemInfoPanel />}
+
           {currentTab === 'battery' && (
             <BatteryDashboard
+              batteryState={batteryState}
+              setBatteryState={setBatteryState}
+              onGoToCharging={() => setCurrentTab('charging')}
+            />
+          )}
+
+          {currentTab === 'charging' && (
+            <ChargingDashboard
               batteryState={batteryState}
               setBatteryState={setBatteryState}
             />
           )}
 
-          {currentTab === 'system' && <SystemInfoPanel />}
-
-          {currentTab === 'converter' && <UnitConverter />}
-
-          {currentTab === 'calculator' && <OfflineCalculator />}
-
-          {currentTab === 'widgets' && <WidgetStudio batteryState={batteryState} />}
+          {currentTab === 'more' && (
+            <MoreHub
+              batteryState={batteryState}
+              onOpenQuickSettings={() => setIsQuickSettingsOpen(true)}
+            />
+          )}
         </main>
 
         {/* Android Bottom Navigation Pill */}

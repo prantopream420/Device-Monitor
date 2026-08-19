@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { UNIT_CATEGORIES, convertUnits, convertDeveloperData, DeveloperConversionResult } from '../utils/converters';
 import { ConversionHistoryItem } from '../types';
+import { haptics } from '../utils/haptics';
 
 const ICON_MAP: Record<string, any> = {
   Ruler,
@@ -58,6 +59,7 @@ export const UnitConverter: React.FC = () => {
 
   // When category changes, reset default from/to units
   const handleSelectCategory = (catId: string) => {
+    haptics.trigger('selection');
     setSelectedCatId(catId);
     setIsDevMode(false);
     const cat = UNIT_CATEGORIES.find((c) => c.id === catId);
@@ -80,6 +82,7 @@ export const UnitConverter: React.FC = () => {
 
   // Swap units
   const handleSwap = () => {
+    haptics.trigger('medium');
     const temp = fromUnitId;
     setFromUnitId(toUnitId);
     setToUnitId(temp);
@@ -87,6 +90,7 @@ export const UnitConverter: React.FC = () => {
 
   // Copy result to clipboard
   const handleCopyResult = (val: string) => {
+    haptics.trigger('light');
     navigator.clipboard.writeText(val);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -94,6 +98,7 @@ export const UnitConverter: React.FC = () => {
 
   // Add to history
   const handleSaveToHistory = () => {
+    haptics.trigger('success');
     const fromUnitName = currentCategory.units.find((u) => u.id === fromUnitId)?.symbol || fromUnitId;
     const toUnitName = currentCategory.units.find((u) => u.id === toUnitId)?.symbol || toUnitId;
 

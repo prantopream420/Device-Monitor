@@ -18,6 +18,7 @@ import {
   BitLength,
   CalcHistoryItem
 } from '../utils/calculator';
+import { haptics } from '../utils/haptics';
 
 export const OfflineCalculator: React.FC = () => {
   const [mode, setMode] = useState<'scientific' | 'programmer'>('scientific');
@@ -48,20 +49,24 @@ export const OfflineCalculator: React.FC = () => {
   }, [expression, angleMode, mode]);
 
   const handleAppend = (sym: string) => {
+    haptics.trigger('light');
     setExpression((prev) => prev + sym);
   };
 
   const handleClear = () => {
+    haptics.trigger('medium');
     setExpression('');
     setResultDisplay('0');
   };
 
   const handleBackspace = () => {
+    haptics.trigger('light');
     setExpression((prev) => prev.slice(0, -1));
   };
 
   const handleEvaluate = () => {
     if (!expression.trim()) return;
+    haptics.trigger('success');
     const evalRes = evaluateScientificExpression(expression, angleMode);
     if (evalRes.success) {
       const item: CalcHistoryItem = {
@@ -81,6 +86,7 @@ export const OfflineCalculator: React.FC = () => {
 
   // Memory functions
   const handleMemory = (action: 'MC' | 'MR' | 'M+' | 'M-') => {
+    haptics.trigger('selection');
     const currentNum = parseFloat(resultDisplay) || 0;
     if (action === 'MC') setMemoryVal(0);
     else if (action === 'MR') setExpression((prev) => prev + memoryVal.toString());
@@ -89,6 +95,7 @@ export const OfflineCalculator: React.FC = () => {
   };
 
   const handleCopy = (text: string) => {
+    haptics.trigger('light');
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
@@ -96,6 +103,7 @@ export const OfflineCalculator: React.FC = () => {
 
   // Programmer mode helpers
   const handleProgDigit = (digit: string) => {
+    haptics.trigger('light');
     let nextStr = progVal.toString(
       progRadix === 'HEX' ? 16 : progRadix === 'DEC' ? 10 : progRadix === 'OCT' ? 8 : 2
     );
@@ -115,6 +123,7 @@ export const OfflineCalculator: React.FC = () => {
   };
 
   const handleProgBitOp = (op: 'AND' | 'OR' | 'XOR' | 'NOT' | 'SHL' | 'SHR') => {
+    haptics.trigger('selection');
     if (op === 'NOT') {
       const res = evaluateBitwise(progVal, 0n, 'NOT', bitLength);
       setProgVal(res);
@@ -127,6 +136,7 @@ export const OfflineCalculator: React.FC = () => {
 
   const handleProgEqual = () => {
     if (progBuffer !== null && progOp) {
+      haptics.trigger('success');
       const res = evaluateBitwise(progBuffer, progVal, progOp, bitLength);
       const item: CalcHistoryItem = {
         id: Math.random().toString(),

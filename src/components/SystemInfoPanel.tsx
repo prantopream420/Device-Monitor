@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { SystemInfoData } from '../types';
 import { getSystemDiagnostics, measurePingLatency } from '../utils/systemInfo';
+import { haptics } from '../utils/haptics';
 
 interface SystemInfoPanelProps {
   systemData?: SystemInfoData;
@@ -78,13 +79,16 @@ export const SystemInfoPanel: React.FC<SystemInfoPanelProps> = () => {
   }, []);
 
   const handleTestPing = async () => {
+    haptics.trigger('light');
     setIsPinging(true);
     const ms = await measurePingLatency();
     setLivePing(ms);
     setIsPinging(false);
+    haptics.trigger('success');
   };
 
   const handleRefreshDiagnostics = () => {
+    haptics.trigger('medium');
     setData(getSystemDiagnostics());
   };
 
@@ -138,7 +142,10 @@ export const SystemInfoPanel: React.FC<SystemInfoPanelProps> = () => {
             return (
               <button
                 key={t.id}
-                onClick={() => setActiveTab(t.id as any)}
+                onClick={() => {
+                  haptics.trigger('selection');
+                  setActiveTab(t.id as any);
+                }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition-all ${
                   isCur
                     ? 'bg-sky-500/25 text-sky-200 border border-sky-400/40 shadow-sm'

@@ -1,4 +1,5 @@
-export type TabType = 'battery' | 'system' | 'converter' | 'calculator' | 'widgets';
+export type TabType = 'system' | 'battery' | 'charging' | 'more';
+export type MoreSubView = 'hub' | 'converter' | 'calculator' | 'widgets' | 'apk';
 
 export type MaterialColorTheme = 'monet-blue' | 'emerald-green' | 'amber-sunset' | 'cyber-purple' | 'frosted-crimson' | 'dark-slate';
 
